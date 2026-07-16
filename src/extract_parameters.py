@@ -9,9 +9,6 @@ from dotenv import load_dotenv
 # Load environment variables
 load_dotenv()
 
-# Configure Gemini API
-genai.configure(api_key=os.getenv('GOOGLE_API_KEY'))
-
 
 class Parameter(BaseModel):
     """Model for an architectural parameter"""
@@ -33,6 +30,14 @@ class ParameterExtractor:
         Args:
             model_name: Name of the Gemini model to use
         """
+        api_key = os.getenv('GOOGLE_API_KEY')
+        if not api_key:
+            raise RuntimeError(
+                "GOOGLE_API_KEY is not set. Copy .env.example to .env and add "
+                "your Gemini API key before running the extraction pipeline."
+            )
+
+        genai.configure(api_key=api_key)
         self.model = genai.GenerativeModel(model_name)
         self.model_name = model_name
         
@@ -215,7 +220,12 @@ def main():
     logging.info("=" * 50)
     
     # Initialize extractor
-    extractor = ParameterExtractor(model_name="gemini-2.0-flash-lite-001")
+    try:
+        extractor = ParameterExtractor(model_name="gemini-2.0-flash-lite-001")
+    except RuntimeError as e:
+        logging.error(str(e))
+        raise SystemExit(1) from e
+
     logging.info(f"Using model: {extractor.model_name}")
     
     # Define input snippets

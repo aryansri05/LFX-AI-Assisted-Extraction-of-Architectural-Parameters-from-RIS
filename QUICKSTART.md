@@ -29,7 +29,7 @@ python src/extract_parameters.py
 This will:
 
 1. Read snippets from `input/` directory
-2. Process each snippet with Gemini 1.5 Pro
+2. Process each snippet with Gemini 2.0 Flash Lite
 3. Extract architectural parameters
 4. Save results to `output/parameters.yaml`
 
@@ -61,7 +61,6 @@ cat output/parameters.yaml
 │   └── extract_parameters.py   # Main extraction script
 │
 ├── output/                      # Generated results
-│   ├── sample_parameters.yaml  # Example output
 │   └── parameters.yaml         # Actual results (generated)
 │
 ├── docs/                        # Documentation
@@ -87,6 +86,9 @@ Make sure you:
 1. Created `.env` file (copy from `.env.example`)
 2. Added your actual API key to `.env`
 3. Running from project root directory
+
+The extraction script now exits before writing output if `GOOGLE_API_KEY` is
+missing, so stale or empty YAML results are not mistaken for a successful run.
 
 ### "JSON parsing error"
 

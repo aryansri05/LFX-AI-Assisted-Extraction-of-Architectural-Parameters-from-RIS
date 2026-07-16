@@ -25,7 +25,7 @@ Input Snippets → Prompt Engineering → LLM Processing → JSON Parsing → YA
 
 ### 3. LLM Processing
 
-- Uses Google Gemini 1.5 Pro with low temperature (0.1)
+- Uses Google Gemini 2.0 Flash Lite with low temperature (0.1)
 - Processes each snippet independently
 - Generates structured JSON response
 
@@ -43,7 +43,7 @@ Input Snippets → Prompt Engineering → LLM Processing → JSON Parsing → YA
 
 ## Key Design Decisions
 
-### Why Gemini 1.5 Pro?
+### Why Gemini 2.0 Flash Lite?
 
 1. **Large context window** (1M tokens) - can handle long specifications
 2. **Strong technical reasoning** - understands architectural concepts
@@ -158,7 +158,7 @@ Beyond keywords, the LLM considers:
 
 ### Versioning
 
-- Model version: gemini-1.5-pro (latest as of Jan 2026)
+- Model version: gemini-2.0-flash-lite-001
 - Prompt version: Documented in `prompts/prompt_evolution.md`
 - Input data: Versioned in `input/` directory
 

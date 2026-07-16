@@ -47,7 +47,7 @@ Output format includes required fields:
 
 - `name`, `description`, `type`, `constraints`, `source`, `keywords`
 
-See [`output/sample_parameters.yaml`](file:///c:/Users/Admin/Desktop/AI-assisted%20extraction%20of%20architectural%20parameters%20from%20RISC-V/output/sample_parameters.yaml) for example output.
+The generated output is written to `output/parameters.yaml` when the extraction pipeline runs successfully.
 
 ## Extracted Parameters (Sample)
 
@@ -174,7 +174,7 @@ cat output/parameters.yaml
 
 - ✅ [`input/snippet1_caches.txt`](file:///c:/Users/Admin/Desktop/AI-assisted%20extraction%20of%20architectural%20parameters%20from%20RISC-V/input/snippet1_caches.txt) - Cache specification
 - ✅ [`input/snippet2_csr.txt`](file:///c:/Users/Admin/Desktop/AI-assisted%20extraction%20of%20architectural%20parameters%20from%20RISC-V/input/snippet2_csr.txt) - CSR specification
-- ✅ [`output/sample_parameters.yaml`](file:///c:/Users/Admin/Desktop/AI-assisted%20extraction%20of%20architectural%20parameters%20from%20RISC-V/output/sample_parameters.yaml) - Sample results
+- ✅ `output/parameters.yaml` - Generated extraction results
 
 ## Conclusion
 
@@ -193,4 +193,4 @@ The documented prompt engineering process and comprehensive methodology make thi
 
 **Author:** AI-Assisted Extraction System  
 **Date:** January 31, 2026  
-**Model:** Google Gemini 1.5 Pro
+**Model:** Google Gemini 2.0 Flash Lite
